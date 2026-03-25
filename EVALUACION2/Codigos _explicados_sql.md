@@ -1,25 +1,14 @@
-#  Creación y Gestión de Base de Datos
+#  PRÁCTICAS DE SQL SERVER  
+### Actividad de Evaluación 2  Script de consultas simples y de agregado, group by y having
 
-Este proyecto contiene la creación de bases de datos, tablas, restricciones, relaciones y ejemplos de inserción de datos en SQL Server.
+###  Alumna: Valeria Monserrat Aguilar Hernández  
+ 
 
+    
 
+# 1.  Creación y Gestión de Base de Datos
 
-##  Contenido
-
-* Crear base de datos  
-* Crear tablas  
-* Definir claves primarias  
-* Uso de IDENTITY  
-* Uso de DEFAULT  
-* Restricciones CHECK  
-* Restricción UNIQUE  
-* Llaves foráneas (FOREIGN KEY)  
-* ON DELETE y ON UPDATE  
-* Inserciones y consultas básicas  
-
-
-
-##  1-Crear Base de Datos
+##  1.1 -Crear Base de Datos
 
 ```sql
 CREATE DATABASE tienda;
@@ -36,7 +25,7 @@ GO
 
 * GO → Ejecuta el bloque en SQL Server.
 
-## 2️-Crear Tabla clientes
+## 2️.1 -Crear Tabla clientes
 ```
 CREATE TABLE clientes(
     cliente_id INT NOT NULL PRIMARY KEY,
@@ -58,7 +47,7 @@ Explicación de Tipos y Restricciones
 * PRIMARY KEY: 	Identificador único
 * NOT NULL: 	No permite valores vacíos
 
-## 3️-Insertar Datos
+## 3️.1 -Insertar Datos
 ```
 INSERT INTO clientes 
 VALUES (1,'GOKU', 'LINTERNA', 'SUPERMAN', 45,'1978-01-17', 10000);
@@ -72,7 +61,7 @@ Ventaja:
 ```
 Especificar columnas evita errores si cambia el orden de la tabla.
 
-## 4-Consultas Básicas
+## 4.1 -Consultas Básicas
 Mostrar todos los registros
 ```
 SELECT * FROM clientes;
@@ -82,7 +71,7 @@ Copiar código
 SELECT cliente_id, nombre, edad
 FROM clientes;
 ```
-## 5-Tabla con IDENTITY
+## 5.1 -Tabla con IDENTITY
 ```
 CREATE TABLE clientes_2(
     cliente_id INT IDENTITY(1,1) PRIMARY KEY,
@@ -106,7 +95,7 @@ DEFAULT GETDATE()
 ```
 Guarda la fecha actual automáticamente
 
-## 6️-Crear Segunda Base de Datos
+## 6️.1 -Crear Segunda Base de Datos
 ```
 CREATE DATABASE dborders;
 GO
@@ -114,7 +103,7 @@ GO
 USE dborders;
 GO
 ```
-## 7️-Crear Tabla suppliers
+## 7️.1 -Crear Tabla suppliers
 ```
 CREATE TABLE suppliers(
     suppliers_id INT IDENTITY(1,1) PRIMARY KEY,
@@ -135,7 +124,7 @@ CREATE TABLE suppliers(
 * CHECK:	Valida condiciones
 * DEFAULT:	Valor automático
 
-## 8️-Crear Tabla products con FOREIGN KEY
+## 8️.1 -Crear Tabla products con FOREIGN KEY
 ```
 CREATE TABLE products (
    product_id INT IDENTITY (1,1) PRIMARY KEY,
@@ -157,7 +146,7 @@ CREATE TABLE products (
 
 * ON UPDATE SET NULL → Si cambia el ID del proveedor, el producto queda en NULL.
 
-## 9-Conceptos Clave
+## 9.1 -Conceptos Clave
 * PRIMARY KEY: identifica de forma única un registro.
 
 * FOREIGN KEY: crea relación entre tablas.
@@ -175,13 +164,13 @@ CREATE TABLE products (
 
 
 
-# Consultas Simples con SQL - 
+# 2. Consultas Simples con SQL
 
 Este documento contiene ejemplos prácticos de consultas básicas utilizando el lenguaje de manipulación de datos (LMD / DML) en SQL Server.
 
 
 
-##  Consultas Básicas
+## 1.2 Consultas Básicas
 
 ```sql
 SELECT *
@@ -201,7 +190,7 @@ SELECT ProductID,
        UnitsInStock
 FROM Products;
 ```
-## Alias de Columnas
+## 2.2 Alias de Columnas
 Permiten mostrar nombres personalizados en los resultados.
 
 ```
@@ -217,7 +206,7 @@ SELECT CompanyName AS CLIENTE,
        Country AS PAÍS
 FROM Customers;
 ```
-## Campos Calculados
+## 3.2 Campos Calculados
  Calcular el valor del inventario
 ```
 SELECT *,
@@ -255,7 +244,7 @@ SELECT OrderID,
             AS [Importe con Descuento 2]
 FROM [Order Details];
 ```
-## Operadores Relacionales
+## 4.2 Operadores Relacionales
 Operadores: <, >, <=, >=, =, !=, <>
 
  Productos con precio mayor a 30
@@ -277,7 +266,7 @@ SELECT ProductID,
 FROM Products
 WHERE UnitsInStock <= 20;
 ```
-📌 Pedidos posteriores a 1997
+Pedidos posteriores a 1997
 ```
 SELECT OrderID AS [Número de Pedido],
        OrderDate AS [Fecha del Pedido],
@@ -286,7 +275,7 @@ SELECT OrderID AS [Número de Pedido],
 FROM Orders
 WHERE OrderDate > '1997-12-31';
 ```
-## Funciones de Fecha
+## 5.2 Funciones de Fecha
 ```
 SELECT OrderID,
        OrderDate,
@@ -299,7 +288,7 @@ SELECT OrderID,
 FROM Orders
 WHERE YEAR(OrderDate) > 1997;
 ```
-## Operadores Lógicos (NOT, AND, OR)
+## 6.2 Operadores Lógicos (NOT, AND, OR)
  Productos con precio mayor a 20 y menos de 100 unidades en stock
 ```
 SELECT ProductID,
@@ -311,112 +300,285 @@ WHERE UnitPrice > 20
   AND UnitsInStock < 100;
   ```
  Clientes de USA o Canadá
-sql
-Copiar código
+```
 SELECT CustomerID,
        CompanyName,
        Country
 FROM Customers
 WHERE Country = 'USA'
    OR Country = 'Canada';
-📌 Pedidos sin región
-sql
-Copiar código
+   ```
+ Pedidos sin región
+```
 SELECT OrderID,
        OrderDate,
        ShipRegion
 FROM Orders
 WHERE ShipRegion IS NULL;
-🔹 Operador IN
-📌 Clientes de Alemania, Francia y UK
-sql
-Copiar código
+```
+* Operador IN
+Clientes de Alemania, Francia y UK
+```
 SELECT *
 FROM Customers
 WHERE Country IN ('Germany','France','UK')
 ORDER BY Country DESC;
-🔹 Operador BETWEEN
-📌 Productos con precio entre 20 y 40
-sql
-Copiar código
+```
+* Operador BETWEEN
+
+ Productos con precio entre 20 y 40
+```
 SELECT *
 FROM Products
 WHERE UnitPrice BETWEEN 20 AND 40
 ORDER BY UnitPrice;
-🔹 Operador LIKE
-📌 Clientes que comienzan con A
-sql
-Copiar código
+```
+* Operador LIKE
+
+```
 SELECT CustomerID, CompanyName, City, Country
 FROM Customers
 WHERE CompanyName LIKE 'A%';
-📌 Clientes que terminan en "as"
-sql
-Copiar código
+```
+ Clientes que terminan en "as"
+```
 SELECT CustomerID, CompanyName
 FROM Customers
 WHERE CompanyName LIKE '%as';
-📌 Clientes cuya ciudad contiene "mé"
-sql
-Copiar código
+```
+ Clientes cuya ciudad contiene "mé"
+```
 SELECT CustomerID, CompanyName, City
 FROM Customers
 WHERE City LIKE '%mé%';
-📌 Clientes que comienzan con A o B
-sql
-Copiar código
+```
+ Clientes que comienzan con A o B
+```
 SELECT CustomerID, CompanyName
 FROM Customers
 WHERE CompanyName LIKE 'A%'
    OR CompanyName LIKE 'B%';
-📌 Clientes que comienzan con B y terminan con S
-sql
-Copiar código
+   ```
+Clientes que comienzan con B y terminan con S
+```
 SELECT CustomerID, CompanyName
 FROM Customers
 WHERE CompanyName LIKE 'B%S';
-📌 Clientes que comienzan con letras entre A y F
-sql
-Copiar código
+```
+ Clientes que comienzan con letras entre A y F
+```
 SELECT CustomerID, CompanyName
 FROM Customers
 WHERE CompanyName LIKE '[A-F]%'
 ORDER BY CompanyName ASC;
-🎯 Objetivo
-Aprender a:
+```
 
-Realizar consultas simples con SELECT
+# 3.Funciones de Agregados
 
-Usar alias de columnas
+Las funciones de agregado permiten realizar cálculos sobre múltiples registros y devolver **un solo resultado**.
 
-Crear campos calculados
+## 1.3 Funciones de Agregado
 
-Aplicar operadores relacionales y lógicos
+1. `SUM()`
+2. `MAX()`
+3. `MIN()`
+4. `AVG()`
+5. `COUNT(*)`
+6. `COUNT(campo)`
 
-Utilizar funciones de fecha
-
-Filtrar información con IN, BETWEEN y LIKE
-
-yaml
-Copiar código
-
----
-
-Si quieres, también puedo unificar este README con el anterior en un solo documento completo de **Prácticas SQL Server (DDL + DML)** listo para portafolio 💻✨
+ Estas funciones devuelven un solo registro (a menos que se utilicen con `GROUP BY`).
 
 
 
+# 2.3 DISTINCT
+
+ Países de los clientes
+
+```sql
+SELECT DISTINCT Country
+FROM Customers;
+```
+* COUNT()
+
+ Total de órdenes
+ ```
+SELECT COUNT(*) AS [TOTAL DE ORDENES]
+FROM Orders;
+```
+ Contar registros de una columna
+ ```
+SELECT COUNT(CustomerID)
+FROM Customers;
+```
+```
+SELECT COUNT(Region)
+FROM Customers;
+```
+ Total de órdenes enviadas a Alemania
+ ```
+SELECT COUNT(*) AS [Total de Ordenes]
+FROM Orders
+WHERE ShipCountry = 'Germany';
+```
+Total de órdenes por país
+```
+SELECT ShipCountry,
+       COUNT(*) AS [Total de Ordenes]
+FROM Orders
+GROUP BY ShipCountry;
+```
+* COUNT(DISTINCT)
+
+Número de ciudades únicas de clientes
+```
+SELECT COUNT(DISTINCT City) AS [CIUDADES CLIENTES]
+FROM Customers;
+```
+* MAX()
+
+ Precio más alto
+ ```
+SELECT MAX(UnitPrice) AS [PRECIO MAS ALTO]
+FROM Products;
+```
+ Fecha de compra más reciente
+ ```
+SELECT MAX(OrderDate) AS [Fecha Mas Actual]
+FROM Orders;
+```
+Año más reciente
+```
+SELECT YEAR(MAX(OrderDate)) AS [Año Mas Reciente]
+FROM Orders;
+```
+* MIN()
+
+Importe mínimo vendido
+```
+SELECT MIN(UnitPrice * Quantity * (1 - Discount)) AS [IMPORTE MINIMO]
+FROM [Order Details];
+```
+* SUM()
+
+Total de precios de productos
+```
+SELECT SUM(UnitPrice) AS [Total de Precios]
+FROM Products;
+```
+ Total de ventas
+ ```
+SELECT SUM(UnitPrice * Quantity * (1 - Discount)) AS [Total de Ventas]
+FROM [Order Details];
+```
+ Venta total de productos específicos
+ ```
+SELECT SUM(UnitPrice * Quantity * (1 - Discount))
+       AS [Venta Total Productos 4,10,20]
+FROM [Order Details]
+WHERE ProductID IN (4,10,20);
+```
+* Consultas por Fecha
+
+ Total de órdenes entre 1996 y 1997
+ ```
+SELECT COUNT(*) AS [Numero de Ordenes 1996-1997]
+FROM Orders
+WHERE YEAR(OrderDate) BETWEEN 1996 AND 1997;
+```
+* COUNT con LIKE
+
+Clientes que comienzan con A o B
+```
+SELECT COUNT(*) AS [Clientes A o B]
+FROM Customers
+WHERE CompanyName LIKE 'A%'
+   OR CompanyName LIKE 'B%';
+   ```
+* GROUP BY
+
+Permite agrupar registros para aplicar funciones de agregado.
+
+Número de órdenes por cliente
+```
+SELECT CustomerID,
+       COUNT(*) AS [NUMERO DE ORDENES]
+FROM Orders
+GROUP BY CustomerID
+ORDER BY [NUMERO DE ORDENES] DESC;
+```
+ Número de órdenes por cliente (con JOIN)
+ ```
+SELECT c.CompanyName,
+       COUNT(*) AS [NUMERO DE ORDENES]
+FROM Orders AS o
+INNER JOIN Customers AS c
+    ON o.CustomerID = c.CustomerID
+GROUP BY c.CompanyName
+ORDER BY [NUMERO DE ORDENES] DESC;
+```
+ Total de productos por categoría
+ ```
+SELECT CategoryID,
+       COUNT(*) AS TotalDeProductos
+FROM Products
+GROUP BY CategoryID
+ORDER BY TotalDeProductos DESC;
+```
+Precio promedio por proveedor
+```
+SELECT SupplierID,
+       ROUND(AVG(UnitPrice), 2) AS PrecioPromedio
+FROM Products
+GROUP BY SupplierID
+ORDER BY PrecioPromedio DESC;
+```
+Número de clientes por país
+```
+SELECT Country,
+       COUNT(*) AS TotalClientes
+FROM Customers
+GROUP BY Country
+ORDER BY Country ASC;
+```
+ Total vendido por producto y pedido
+ ```
+SELECT ProductID,
+       OrderID,
+       SUM(UnitPrice * Quantity) AS [TOTAL]
+FROM [Order Details]
+GROUP BY ProductID, OrderID
+ORDER BY ProductID, [TOTAL] DESC;
+```
+ Cantidad máxima vendida por producto en cada pedido
+ ```
+SELECT OrderID,
+       ProductID,
+       MAX(Quantity) AS [Cantidad Maxima]
+FROM [Order Details]
+GROUP BY OrderID, ProductID
+ORDER BY ProductID, OrderID;
+```
+* HAVING (Filtro de Grupo)
+
+Se usa para filtrar resultados después del GROUP BY.
 
 
-
-
-
-
-
-
-ChatGPT puede cometer errores. Comprueba la información importante. Consulta Preferencias de cookies.
-
-
-
-
+ Clientes con más de 10 pedidos
+ ```
+SELECT CustomerID,
+       COUNT(*) AS [NUMERO DE ORDENES]
+FROM Orders
+GROUP BY CustomerID
+HAVING COUNT(*) > 10
+ORDER BY [NUMERO DE ORDENES] DESC;
+```
+## Flujo Lógico de una Consulta SQL
+1. FROM
+2. JOIN
+3. WHERE
+4. GROUP BY
+5. HAVING
+6. SELECT
+7. DISTINCT
+8. ORDER BY
 
