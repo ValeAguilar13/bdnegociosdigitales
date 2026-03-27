@@ -446,7 +446,7 @@ VALUES(3,'americo angel');
 COMMIT;
 ROLLBACK;
 
---- ejemplo de uso de transaciiiones junto con el try...catch
+--- ejemplo de uso de transaciones junto con el try...catch
 BEGIN TRY
     BEGIN TRANSACTION;
 
