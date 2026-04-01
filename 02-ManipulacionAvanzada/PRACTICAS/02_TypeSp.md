@@ -99,4 +99,6 @@ VALUES (1, 3),
        (7, 2);
 
 EXEC usp_Agregar_ventas2 @DetalleProductos = @Items, @id_cliente = 'ALFKI';
+
+
     ```

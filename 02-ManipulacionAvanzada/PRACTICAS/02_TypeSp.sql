@@ -23,7 +23,7 @@ BEGIN
         BEGIN TRAN;
 
 
-        -- 1. Detectar productos no existentes (LEFT JOIN)
+        -- 1. Detectar productos no existentes 
      
         IF EXISTS (
             SELECT 1
@@ -45,7 +45,7 @@ BEGIN
 
         DECLARE @IdVenta INT = SCOPE_IDENTITY();
 
-        -- 3. Insertar detalle (INNER JOIN para asegurar productos válidos)
+        -- 3. Insertar detalle 
      
         INSERT INTO Tbl_Detalle_Venta (id_venta, id_producto, cantidad_vendida, precio_venta)
         SELECT 
@@ -57,7 +57,7 @@ BEGIN
         INNER JOIN Cat_Producto P ON T.id_producto = P.id_producto;
 
      
-        -- 4. Actualizar inventario (INNER JOIN)
+        -- 4. Actualizar inventario 
         
         UPDATE P
             SET P.Existencias = P.Existencias - T.cantidad
