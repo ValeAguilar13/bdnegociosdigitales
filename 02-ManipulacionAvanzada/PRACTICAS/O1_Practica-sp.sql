@@ -133,13 +133,13 @@ BEGIN
         -- VALIDAR CLIENTE
         IF NOT EXISTS (SELECT 1 FROM Cat_Cliente WHERE id_cliente = @id_cliente)
         BEGIN
-            THROW 50001, 'EL CLIENTE NO EXISTE', 1;
+            ;THROW 50001, 'EL CLIENTE NO EXISTE', 1;
         END
 
         -- VALIDAR PRODUCTO
         IF NOT EXISTS (SELECT 1 FROM Cat_Producto WHERE id_producto = @id_producto)
         BEGIN
-            THROW 50002, 'EL PRODUCTO NO EXISTE', 1;
+            ;THROW 50002, 'EL PRODUCTO NO EXISTE', 1;
         END
 
         -- OBTENER PRECIO Y EXISTENCIA
@@ -154,7 +154,7 @@ BEGIN
         -- VERIFICAR EXISTENCIA
         IF @cantidad > @existencia
         BEGIN
-            THROW 50003, 'NO HAY EXISTENCIA SUFICIENTE', 1;
+            ;THROW 50003, 'NO HAY EXISTENCIA SUFICIENTE', 1;
         END
 
         -- INSERTAR VENTA
@@ -184,7 +184,7 @@ BEGIN
             ROLLBACK;
 
         -- Re-lanza el error original
-        THROW;
+        ;THROW;
 
     END CATCH
 END;
@@ -196,3 +196,4 @@ SELECT * FROM Cat_Producto;
 SELECT * FROM Cat_Cliente;
 SELECT * FROM Tbl_Venta;
 SELECT * FROM Tbl_Detalle_Venta;
+
